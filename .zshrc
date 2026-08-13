@@ -105,9 +105,8 @@ source $ZSH/oh-my-zsh.sh
 alias gs="git status"
 alias gaa="git add ."
 alias gcm="git commit -m"
-alias brewr="arch -x86_64 /usr/local/bin/brew $@"
 alias vim="nvim"
-alias ls="exa --long --all --header --modified --git --color=always"
+alias ls="eza --long --all --header --modified --git --color=always"
 alias javac="/opt/homebrew/opt/openjdk/bin/javac"
 alias java="/opt/homebrew/opt/openjdk/bin/java"
 alias us="~/projects/air-castles/update-script.sh"
@@ -122,6 +121,8 @@ alias spg="su rohan -c 'pg_ctl start -D /usr/local/pgsql/data -l serverlog'"
 # Shutdown (kill) postgres server via SIGINT
 alias kpg='kill -INT `head -1 /usr/local/pgsql/data/postmaster.pid`'
 alias ca="cursor-agent"
+alias ccd="claude --dangerously-skip-permissions"
+alias tat="tmux attach -t"
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
@@ -177,7 +178,6 @@ fid() {
 
 export PATH="$HOME/.local/bin:$PATH"
 
-alias claude="/Users/rohan/.claude/local/claude"
 
 # Added by Antigravity
 export PATH="/Users/rohan/.antigravity/antigravity/bin:$PATH"
@@ -244,3 +244,21 @@ dev() {
   tmux select-window -t "$name:0"
   tmux attach-session -t "$name"
 }
+
+# opencode
+export PATH=/Users/rohan/.opencode/bin:$PATH
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/rohan/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/rohan/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/rohan/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/rohan/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+
+# Added by tnr installer
+export PATH="$HOME/.tnr/bin:$PATH"
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<
