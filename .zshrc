@@ -128,6 +128,9 @@ alias ca="cursor-agent"
 alias ccd="claude --dangerously-skip-permissions"
 alias tat="tmux attach -t"
 
+# tmux sends Shift+Enter as ESC[13;2u (see .tmux.conf); treat it as Enter
+bindkey '^[[13;2u' accept-line
+
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
