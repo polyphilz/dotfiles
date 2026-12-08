@@ -9,7 +9,7 @@ fi
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="/Users/rohan/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -106,9 +106,11 @@ alias gs="git status"
 alias gaa="git add ."
 alias gcm="git commit -m"
 alias vim="nvim"
-alias ls="eza --long --all --header --modified --git --color=always"
-alias javac="/opt/homebrew/opt/openjdk/bin/javac"
-alias java="/opt/homebrew/opt/openjdk/bin/java"
+command -v eza >/dev/null && alias ls="eza --long --all --header --modified --git --color=always"
+if [[ "$OSTYPE" == darwin* ]]; then
+  alias javac="/opt/homebrew/opt/openjdk/bin/javac"
+  alias java="/opt/homebrew/opt/openjdk/bin/java"
+fi
 alias us="~/projects/air-castles/update-script.sh"
 # YouTube download (youtube-dl) with cookies sitting in my downloads folder.
 # Nice for downloading a whole bunch of private videos.
@@ -262,3 +264,7 @@ export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
 autoload -Uz compinit && compinit -C
 # <<< grok installer <<<
+
+# Load per-machine file if one exists
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
