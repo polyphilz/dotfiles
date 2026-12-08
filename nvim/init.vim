@@ -1,3 +1,11 @@
+" Some machines set XDG_DATA_HOME to a dir under /tmp, so nvim stops looking in
+" ~/.local/share/nvim and can't find vim-plug ("E117: Unknown function:
+" plug#begin"). Only on those machines, add ~/.local/share/nvim/site back.
+if stdpath('data') =~# '^/tmp/'
+  let g:pinned_site_dir = expand('~/.local/share/nvim/site')
+  execute 'set runtimepath^=' . fnameescape(g:pinned_site_dir)
+endif
+
 call plug#begin("~/.vim/plugged")
   Plug 'airblade/vim-gitgutter'
   Plug 'christoomey/vim-tmux-navigator'
@@ -139,6 +147,11 @@ let g:indentLine_char_list = ['|', '¦', '┆', '┊']
 lua << EOF
 -- nvim-treesitter `main` branch: no more configs.setup/ensure_installed;
 -- parsers are installed explicitly and highlighting is started per-filetype.
+-- On /tmp-data-dir machines (see top of file), install parsers to
+-- ~/.local/share/nvim/site so they aren't wiped along with /tmp.
+if vim.g.pinned_site_dir then
+  require('nvim-treesitter').setup { install_dir = vim.g.pinned_site_dir }
+end
 require('nvim-treesitter').install { 'markdown', 'markdown_inline', 'vim', 'lua' }
 vim.api.nvim_create_autocmd('FileType', {
   pattern = { 'markdown', 'vim', 'lua' },
