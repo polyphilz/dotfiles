@@ -11,6 +11,8 @@ fi
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
+export PATH="$HOME/.local/bin:$PATH"
+
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
@@ -177,8 +179,6 @@ fid() {
   rg --hidden --follow --glob '!.git' --files "$dir" 2>/dev/null \
     | rg -i --fixed-strings -- "$pattern"
 }
-
-export PATH="$HOME/.local/bin:$PATH"
 
 
 # Added by Antigravity
